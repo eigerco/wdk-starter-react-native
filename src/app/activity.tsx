@@ -21,7 +21,7 @@ export default function ActivityScreen() {
 
     // Get the wallet's own addresses for comparison
     const walletAddresses = addresses
-      ? Object.values(addresses).map(addr => addr.toLowerCase())
+      ? Object.values(addresses).map((addr) => addr.toLowerCase())
       : [];
 
     // Sort transactions by timestamp (newest first) and calculate fiat values

@@ -80,7 +80,7 @@ const getChainsConfig = () => {
                 movement: {
                         sdkConfig: {
                                 network: 'custom',
-                                fullnode: 'https://mainnet.movementnetwork.xyz/v1',
+                                fullnode: 'https://testnet.movementnetwork.xyz/v1',
                         },
                         transferMaxFee: 1000000,
                 },

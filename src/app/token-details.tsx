@@ -47,11 +47,11 @@ export default function TokenDetailsScreen() {
       }
 
       // Filter balances for this specific token
-      const tokenBalances = balances.list.filter(balance => balance.denomination === tokenSymbol);
+      const tokenBalances = balances.list.filter((balance) => balance.denomination === tokenSymbol);
 
       // Calculate total balance and network breakdown with fiat values
       let totalBalance = 0;
-      const networkBalancesPromises = tokenBalances.map(async balance => {
+      const networkBalancesPromises = tokenBalances.map(async (balance) => {
         const amount = parseFloat(balance.value);
         totalBalance += amount;
 
@@ -71,7 +71,7 @@ export default function TokenDetailsScreen() {
       });
 
       const networkBalances = (await Promise.all(networkBalancesPromises)).filter(
-        item => item.balance > 0
+        (item) => item.balance > 0
       );
 
       const tokenPrice = await pricingService.getFiatValue(
@@ -105,7 +105,7 @@ export default function TokenDetailsScreen() {
     if (!tokenData || !network) return;
 
     // Find the specific network balance
-    const networkBalance = tokenData.networkBalances.find(nb => nb.network === network);
+    const networkBalance = tokenData.networkBalances.find((nb) => nb.network === network);
     if (!networkBalance) return;
 
     // Capitalize network name (e.g., "polygon" -> "Polygon")

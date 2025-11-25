@@ -104,7 +104,7 @@ export default function ImportNameWalletScreen() {
           <View style={styles.avatarSection}>
             <Text style={styles.sectionTitle}>Choose an avatar</Text>
             <View style={styles.avatarGrid}>
-              {avatarOptions.map(avatar => (
+              {avatarOptions.map((avatar) => (
                 <TouchableOpacity
                   key={avatar.id}
                   style={[
