@@ -49,4 +49,11 @@ export const assetConfig: Record<string, AssetConfig> = {
     color: '#ffffff',
     supportedNetworks: [NetworkType.ETHEREUM],
   },
+  move: {
+    name: 'Move',
+    symbol: 'MOVE',
+    icon: require('../../assets/images/tokens/movement-move-logo.png'),
+    color: '#00D4AA',
+    supportedNetworks: [NetworkType.MOVEMENT],
+  },
 };

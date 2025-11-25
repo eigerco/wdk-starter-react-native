@@ -29,6 +29,11 @@ const QUOTE_RECIPIENTS = {
       [NetworkType.TON]: 'EQD5mxRgCuRNLxKxeOjG6r14iSroLF5FtomPnet-sgP5xNJb',
     },
   },
+  [AssetTicker.MOVE]: {
+    networks: {
+      [NetworkType.MOVEMENT]: '0x0000000000000000000000000000000000000000000000000000000000000001',
+    },
+  },
 };
 
 // Network type mapping
@@ -42,6 +47,7 @@ export const getNetworkType = (networkId: string): NetworkType => {
     ton: NetworkType.TON,
     tron: NetworkType.TRON,
     solana: NetworkType.SOLANA,
+    movement: NetworkType.MOVEMENT,
   };
   return networkMap[networkId] || NetworkType.ETHEREUM;
 };
@@ -52,6 +58,7 @@ export const getAssetTicker = (tokenId: string): AssetTicker => {
     btc: AssetTicker.BTC,
     usdt: AssetTicker.USDT,
     xaut: AssetTicker.XAUT,
+    move: AssetTicker.MOVE,
   };
   return assetMap[tokenId?.toLowerCase()] || AssetTicker.USDT;
 };

@@ -24,14 +24,15 @@
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
     "@reduxjs/toolkit": "^2.9.0",
-    "@tetherto/pear-wrk-wdk": "^1.0.0-beta.4",
+    "@tetherto/pear-wrk-wdk": "github:eigerco/pear-wrk-wdk#baf6c563a4a8113417ab2646c80f5693903faf85",
     "@tetherto/wdk-pricing-bitfinex-http": "^1.0.0-beta.1",
     "@tetherto/wdk-pricing-provider": "^1.0.0-beta.1",
-    "@tetherto/wdk-react-native-provider": "^1.0.0-beta.3",
+    "@tetherto/wdk-react-native-provider": "github:eigerco/wdk-react-native-provider#9d39e0c8ffbd25872b408b8105d14dd7048daa0e",
     "@tetherto/wdk-uikit-react-native": "^1.0.0-beta.2",
     "b4a": "^1.7.2",
     "bip39": "^3.1.0",
     "browserify-zlib": "^0.2.0",
+    "bufferutil": "^4.0.9",
     "decimal.js": "^10.6.0",
     "events": "^3.3.0",
     "expo": "~54.0.8",
@@ -83,7 +84,8 @@
     "sodium-javascript": "^0.8.0",
     "sonner-native": "^0.21.1",
     "stream-browserify": "^3.0.0",
-    "stream-http": "^3.2.0"
+    "stream-http": "^3.2.0",
+    "utf-8-validate": "^5.0.10"
   },
   "devDependencies": {
     "@types/b4a": "^1.6.5",

@@ -74,4 +74,12 @@ export const networkConfigs: Record<NetworkType, Network> = {
     icon: require('../../assets/images/chains/lightning-logo.png'),
     color: '#F7CA3E',
   },
+  [NetworkType.MOVEMENT]: {
+    id: 'movement',
+    name: 'Movement',
+    gasLevel: 'Low',
+    gasColor: '#34C759',
+    icon: require('../../assets/images/chains/movement-logo.png'),
+    color: '#00D4AA',
+  },
 };

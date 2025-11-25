@@ -25,6 +25,7 @@ const NETWORK_DESCRIPTIONS = {
   [NetworkType.SOLANA]: 'Solana Network',
   [NetworkType.SEGWIT]: 'Native Bitcoin Network',
   [NetworkType.LIGHTNING]: 'Lightning Network',
+  [NetworkType.MOVEMENT]: 'Movement Network',
 };
 
 export default function ReceiveSelectNetworkScreen() {
