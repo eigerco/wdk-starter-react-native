@@ -24,7 +24,7 @@ export default function AssetsScreen() {
     const balanceMap = new Map<string, { totalBalance: number }>();
 
     // Sum up balances by denomination across all networks
-    balances.list.forEach(balance => {
+    balances.list.forEach((balance) => {
       const current = balanceMap.get(balance.denomination) || { totalBalance: 0 };
       balanceMap.set(balance.denomination, {
         totalBalance: current.totalBalance + parseFloat(balance.value),
@@ -95,7 +95,7 @@ export default function AssetsScreen() {
         showsVerticalScrollIndicator={false}
       >
         {assets.length > 0 ? (
-          assets.map(asset => (
+          assets.map((asset) => (
             <TouchableOpacity
               key={asset.id}
               style={styles.assetRow}

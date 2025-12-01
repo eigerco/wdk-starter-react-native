@@ -49,7 +49,7 @@ export default function ReceiveSelectTokenScreen() {
     }
 
     return wallet.enabledAssets
-      .map(assetSymbol => {
+      .map((assetSymbol) => {
         const config = assetConfig[assetSymbol as keyof typeof assetConfig];
         if (!config) return null;
 
@@ -68,7 +68,7 @@ export default function ReceiveSelectTokenScreen() {
     if (!searchQuery) return tokens;
     const query = searchQuery.toLowerCase();
     return tokens.filter(
-      token =>
+      (token) =>
         token.name.toLowerCase().includes(query) || token.symbol.toLowerCase().includes(query)
     );
   }, [searchQuery, tokens]);
@@ -100,7 +100,7 @@ export default function ReceiveSelectTokenScreen() {
   }, []);
 
   const renderRecentToken = (tokenName: string) => {
-    const token = tokens.find(t => t.name === tokenName);
+    const token = tokens.find((t) => t.name === tokenName);
     if (!token) return null;
 
     return (
@@ -186,7 +186,7 @@ export default function ReceiveSelectTokenScreen() {
           <FlatList
             data={filteredTokens}
             renderItem={renderToken}
-            keyExtractor={item => item.id}
+            keyExtractor={(item) => item.id}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.tokensList}
           />

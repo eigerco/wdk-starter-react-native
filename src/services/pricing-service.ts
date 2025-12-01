@@ -7,10 +7,30 @@ export enum FiatCurrency {
   USD = 'USD',
 }
 
+const COINGECKO_API_URL =
+  'https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids=movement';
+
+async function fetchMovePriceFromCoinGecko(): Promise<number> {
+  try {
+    const response = await fetch(COINGECKO_API_URL);
+    if (!response.ok) {
+      console.warn('Failed to fetch MOVE price from CoinGecko, using fallback');
+      return 1;
+    }
+    const data = await response.json();
+    return data.movement?.usd || 1;
+  } catch (error) {
+    console.warn('Error fetching MOVE price from CoinGecko:', error);
+    return 1;
+  }
+}
+
 class PricingService {
   private static instance: PricingService;
   private provider: PricingProvider | null = null;
-  private fiatExchangeRateCache: Record<FiatCurrency, Record<AssetTicker, number>> | undefined;
+  private fiatExchangeRateCache:
+    | Record<FiatCurrency, Record<AssetTicker, number>>
+    | undefined;
   private isInitialized: boolean = false;
 
   private constructor() {}
@@ -33,12 +53,22 @@ class PricingService {
         priceCacheDurationMs: 1000 * 60 * 60, // 1 hour
       });
 
+      // Fetch MOVE price from CoinGecko
+      const movePrice = await fetchMovePriceFromCoinGecko();
+
       // Fetch and update exchange rate cache
       this.fiatExchangeRateCache = {
         [FiatCurrency.USD]: {
-          [AssetTicker.BTC]: await this.provider.getLastPrice(AssetTicker.BTC, FiatCurrency.USD),
+          [AssetTicker.BTC]: await this.provider.getLastPrice(
+            AssetTicker.BTC,
+            FiatCurrency.USD
+          ),
           [AssetTicker.USDT]: 1,
-          [AssetTicker.XAUT]: await this.provider.getLastPrice(AssetTicker.XAUT, FiatCurrency.USD),
+          [AssetTicker.XAUT]: await this.provider.getLastPrice(
+            AssetTicker.XAUT,
+            FiatCurrency.USD
+          ),
+          [AssetTicker.MOVE]: movePrice,
         },
       };
 
@@ -49,12 +79,18 @@ class PricingService {
     }
   }
 
-  async getFiatValue(value: number, asset: AssetTicker, currency: FiatCurrency): Promise<number> {
+  async getFiatValue(
+    value: number,
+    asset: AssetTicker,
+    currency: FiatCurrency
+  ): Promise<number> {
     if (!this.isInitialized || !this.fiatExchangeRateCache) {
       throw new Error('Pricing service not initialized. Call initialize() first.');
     }
 
-    return new DecimalJS(value).mul(this.fiatExchangeRateCache[currency][asset]).toNumber();
+    return new DecimalJS(value)
+      .mul(this.fiatExchangeRateCache[currency][asset])
+      .toNumber();
   }
 
   async refreshExchangeRates(): Promise<void> {
@@ -63,11 +99,21 @@ class PricingService {
     }
 
     try {
+      // Fetch MOVE price from CoinGecko
+      const movePrice = await fetchMovePriceFromCoinGecko();
+
       this.fiatExchangeRateCache = {
         [FiatCurrency.USD]: {
-          [AssetTicker.BTC]: await this.provider.getLastPrice(AssetTicker.BTC, FiatCurrency.USD),
+          [AssetTicker.BTC]: await this.provider.getLastPrice(
+            AssetTicker.BTC,
+            FiatCurrency.USD
+          ),
           [AssetTicker.USDT]: 1,
-          [AssetTicker.XAUT]: await this.provider.getLastPrice(AssetTicker.XAUT, FiatCurrency.USD),
+          [AssetTicker.XAUT]: await this.provider.getLastPrice(
+            AssetTicker.XAUT,
+            FiatCurrency.USD
+          ),
+          [AssetTicker.MOVE]: movePrice,
         },
       };
 

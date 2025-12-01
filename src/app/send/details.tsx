@@ -135,7 +135,7 @@ export default function SendDetailsScreen() {
     async (showLoading = true, amountValue?: string) => {
       if (showLoading) {
         setIsLoadingGasEstimate(true);
-        setGasEstimate(prev => ({ ...prev, error: undefined }));
+        setGasEstimate((prev) => ({ ...prev, error: undefined }));
       }
 
       // Convert amount to token value if provided
@@ -242,7 +242,7 @@ export default function SendDetailsScreen() {
   }, [inputMode, tokenBalance, tokenBalanceUSD, gasEstimate.fee, tokenPrice]);
 
   const toggleInputMode = useCallback(() => {
-    setInputMode(prev => (prev === 'token' ? 'fiat' : 'token'));
+    setInputMode((prev) => (prev === 'token' ? 'fiat' : 'token'));
     setAmount('');
     setAmountError(null);
   }, []);
@@ -367,7 +367,10 @@ export default function SendDetailsScreen() {
       setTransactionResult({ error: errorMessage });
     } finally {
       setSendingTransaction(false);
-      refreshWalletBalance();
+      // Refresh balance in background - don't let errors crash the app
+      refreshWalletBalance().catch((err) => {
+        console.error('Failed to refresh balance after send:', err);
+      });
     }
   }, [
     validateTransaction,

@@ -92,7 +92,8 @@ export default function SettingsScreen() {
             <View style={[styles.infoRow, styles.infoRowLast]}>
               <Text style={styles.infoLabel}>Enabled Assets</Text>
               <Text style={styles.infoValue}>
-                {wallet?.enabledAssets?.map(asset => getDisplaySymbol(asset)).join(', ') || 'None'}
+                {wallet?.enabledAssets?.map((asset) => getDisplaySymbol(asset)).join(', ') ||
+                  'None'}
               </Text>
             </View>
           </View>

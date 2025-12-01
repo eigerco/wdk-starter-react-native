@@ -39,11 +39,11 @@ export default function SelectNetworkScreen() {
       }
 
       const networksWithBalances = await Promise.all(
-        tokenConfig.supportedNetworks.map(async networkType => {
+        tokenConfig.supportedNetworks.map(async (networkType) => {
           const network = networkConfigs[networkType];
 
           const balance = balances.list?.find(
-            b => networkType === b.networkType && b.denomination === tokenId
+            (b) => networkType === b.networkType && b.denomination === tokenId
           );
 
           const balanceValue = balance ? parseFloat(balance.value) : 0;

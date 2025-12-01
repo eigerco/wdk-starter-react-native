@@ -29,11 +29,13 @@ For detailed documentation about the complete WDK ecosystem, visit [docs.wallet.
 - **TON**: Native TON blockchain transfers
 - **Tron**: TRC-20 token support with low fees
 - **Solana**: High-performance blockchain support
+- **Movement**: Move-based blockchain which settles on Ethereum
 
 ### Multi-Token Support
 - **BTC**: Native Bitcoin on SegWit and Lightning networks
 - **USD₮ (Tether USD)**: Multi-chain USD₮ support (Ethereum, Polygon, Arbitrum, TON, Tron, Solana)
 - **XAU₮ (Tether Gold)**: Gold-backed stablecoin on Ethereum
+- **MOVE**: Native Movement token on Movement blockchain
 
 ### Wallet Management
 - **Secure Seed Generation**: Cryptographically secure 12-word mnemonic generation
@@ -247,6 +249,7 @@ This starter supports the following blockchain networks and operations:
 | **TON** | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Tron** | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Solana** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Movement** | ✅ | ❌ | ✅ | ✅ | N/A |
 
 ### Token Support
 

@@ -37,9 +37,8 @@ export const assetConfig: Record<string, AssetConfig> = {
       NetworkType.ETHEREUM,
       NetworkType.POLYGON,
       NetworkType.ARBITRUM,
-      NetworkType.TON,
-      NetworkType.TRON,
-      NetworkType.SOLANA,
+      // NetworkType.TON,  // Disabled - http2 worklet compatibility issue
+      // NetworkType.TRON, // Disabled - requires API keys
     ],
   },
   xaut: {
@@ -48,5 +47,12 @@ export const assetConfig: Record<string, AssetConfig> = {
     icon: require('../../assets/images/tokens/tether-xaut-logo.png'),
     color: '#ffffff',
     supportedNetworks: [NetworkType.ETHEREUM],
+  },
+  move: {
+    name: 'Move',
+    symbol: 'MOVE',
+    icon: require('../../assets/images/tokens/movement-move-logo.png'),
+    color: '#00D4AA',
+    supportedNetworks: [NetworkType.MOVEMENT],
   },
 };
