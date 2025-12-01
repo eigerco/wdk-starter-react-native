@@ -367,7 +367,10 @@ export default function SendDetailsScreen() {
       setTransactionResult({ error: errorMessage });
     } finally {
       setSendingTransaction(false);
-      refreshWalletBalance();
+      // Refresh balance in background - don't let errors crash the app
+      refreshWalletBalance().catch((err) => {
+        console.error('Failed to refresh balance after send:', err);
+      });
     }
   }, [
     validateTransaction,

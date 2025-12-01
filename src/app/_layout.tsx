@@ -25,6 +25,8 @@ const CustomDarkTheme = {
 
 export default function RootLayout() {
   useEffect(() => {
+    console.log('DEBUG: Indexer URL =', process.env.EXPO_PUBLIC_WDK_INDEXER_BASE_URL);
+
     const initApp = async () => {
       try {
         await WDKService.initialize();
@@ -51,6 +53,7 @@ export default function RootLayout() {
             indexer: {
               apiKey: process.env.EXPO_PUBLIC_WDK_INDEXER_API_KEY!,
               url: process.env.EXPO_PUBLIC_WDK_INDEXER_BASE_URL!,
+              version: 'v1',
             },
             chains: getChainsConfig(),
             enableCaching: true,

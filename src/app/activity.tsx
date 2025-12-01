@@ -19,9 +19,9 @@ export default function ActivityScreen() {
   const getTransactionsWithFiatValues = async () => {
     if (!walletTransactions.list) return [];
 
-    // Get the wallet's own addresses for comparison
+    // Get the wallet's own addresses for comparison (filter out null values from disabled networks)
     const walletAddresses = addresses
-      ? Object.values(addresses).map((addr) => addr.toLowerCase())
+      ? Object.values(addresses).filter(Boolean).map((addr) => addr.toLowerCase())
       : [];
 
     // Sort transactions by timestamp (newest first) and calculate fiat values

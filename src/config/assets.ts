@@ -37,9 +37,8 @@ export const assetConfig: Record<string, AssetConfig> = {
       NetworkType.ETHEREUM,
       NetworkType.POLYGON,
       NetworkType.ARBITRUM,
-      NetworkType.TON,
-      NetworkType.TRON,
-      NetworkType.SOLANA,
+      // NetworkType.TON,  // Disabled - http2 worklet compatibility issue
+      // NetworkType.TRON, // Disabled - requires API keys
     ],
   },
   xaut: {
